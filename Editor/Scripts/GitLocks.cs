@@ -120,6 +120,9 @@ public class GitLocks : ScriptableObject
     {
         lastRefresh = DateTime.Now;
 
+        // Reset the error buffer so accumulated stderr lines don't carry over between refreshes
+        refreshCallbackError = null;
+
         // Get the locks asynchronously
         currentlyRefreshing = true;
         ExecuteNonBlockingProcessTerminal("git", "lfs locks --json");
@@ -265,6 +268,7 @@ public class GitLocks : ScriptableObject
                     p.StartInfo.RedirectStandardError = !openTerminal;
                     p.StartInfo.FileName = processName;
                     p.StartInfo.Arguments = processArguments;
+                    AugmentProcessPath(p.StartInfo);
 
                     System.Text.StringBuilder output = new System.Text.StringBuilder();
                     System.Text.StringBuilder error = new System.Text.StringBuilder();
@@ -366,6 +370,7 @@ public class GitLocks : ScriptableObject
             p.StartInfo.RedirectStandardError = true;
             p.StartInfo.FileName = processName;
             p.StartInfo.Arguments = processArguments;
+            AugmentProcessPath(p.StartInfo);
             p.EnableRaisingEvents = true;
             p.OutputDataReceived += new System.Diagnostics.DataReceivedEventHandler((sender, e) =>
             {
@@ -377,10 +382,10 @@ public class GitLocks : ScriptableObject
             });
             p.ErrorDataReceived += new System.Diagnostics.DataReceivedEventHandler((sender, e) =>
             {
-                // Store the errors to be treated on the main thread
+                // Accumulate all error lines (not just the last) so the dialog shows the real message.
                 if (e.Data != null)
                 {
-                    refreshCallbackError = e.Data;
+                    refreshCallbackError += e.Data + "\n";
                 }
             });
             p.Start();
@@ -973,5 +978,30 @@ public class GitLocks : ScriptableObject
         {
             UnityEngine.Debug.Log(s);
         }
+    }
+
+    // On macOS/Linux, a Unity editor launched from Finder/Unity Hub inherits a minimal PATH that
+    // excludes Homebrew (/opt/homebrew/bin, /usr/local/bin), so the git-lfs binary isn't found and
+    // "git lfs locks" fails with "'lfs' is not a git command". Prepend the common locations to the
+    // PATH of the spawned process. Pure .NET so it is safe to call from a background thread.
+    public static void AugmentProcessPath(System.Diagnostics.ProcessStartInfo psi)
+    {
+        // PathSeparator is ':' on macOS/Linux and ';' on Windows. Only the unix case needs this.
+        if (System.IO.Path.PathSeparator != ':')
+        {
+            return;
+        }
+
+        string current = psi.EnvironmentVariables.ContainsKey("PATH")
+            ? psi.EnvironmentVariables["PATH"]
+            : System.Environment.GetEnvironmentVariable("PATH");
+
+        string augmented = "/opt/homebrew/bin:/usr/local/bin";
+        if (!string.IsNullOrEmpty(current))
+        {
+            augmented += ":" + current;
+        }
+
+        psi.EnvironmentVariables["PATH"] = augmented;
     }
 }

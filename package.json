@@ -1,23 +1,26 @@
 {
-  "name": "com.tomduchene.unity-git-locks",
-  "displayName": "Git Locks",
-  "version": "1.2.10",
-  "description": "An editor tool to manipulate git LFS locks",
+  "name": "com.wayexperience.unity-git-locks",
+  "displayName": "Git Locks (WAY)",
+  "version": "1.3.0",
+  "description": "Git LFS lock tool for Unity with Perforce-style auto-lock (on save / on edit, per file type) and a one-click push & release. Fork of TomDuchene/unity-git-locks.",
   "keywords": [
     "unity",
     "unity3d",
-    "utility"
+    "utility",
+    "git",
+    "lfs",
+    "lock"
   ],
-  "homepage": "https://github.com/TomDuchene/unity-git-locks",
+  "homepage": "https://github.com/wayexperience/unity-git-locks",
   "bugs": {
-    "url": "https://github.com/TomDuchene/unity-git-locks/issues"
+    "url": "https://github.com/wayexperience/unity-git-locks/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/TomDuchene/unity-git-locks.git"
+    "url": "git+ssh://git@github.com/wayexperience/unity-git-locks.git"
   },
   "license": "MIT",
-  "author": "Tom Duchene (http://tomduchene.fr/)",
+  "author": "WAY Experience (fork of Git Locks by Tom Duchene, http://tomduchene.fr/)",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },

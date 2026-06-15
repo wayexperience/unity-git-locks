@@ -653,11 +653,11 @@ public class GitLocksDisplay : EditorWindow
         {
             if (EditorPrefs.HasKey("gitLocksColorblindMode") && EditorPrefs.GetBool("gitLocksColorblindMode"))
             {
-                greenLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.tomduchene.unity-git-locks/Editor/Textures/greenLock_cb.png", typeof(Texture));
+                greenLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.wayexperience.unity-git-locks/Editor/Textures/greenLock_cb.png", typeof(Texture));
             }
             else
             {
-                greenLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.tomduchene.unity-git-locks/Editor/Textures/greenLock.png", typeof(Texture));
+                greenLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.wayexperience.unity-git-locks/Editor/Textures/greenLock.png", typeof(Texture));
             }
         }
 
@@ -670,11 +670,11 @@ public class GitLocksDisplay : EditorWindow
         {
             if (EditorPrefs.HasKey("gitLocksColorblindMode") && EditorPrefs.GetBool("gitLocksColorblindMode"))
             {
-                orangeLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.tomduchene.unity-git-locks/Editor/Textures/orangeLock_cb.png", typeof(Texture));
+                orangeLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.wayexperience.unity-git-locks/Editor/Textures/orangeLock_cb.png", typeof(Texture));
             }
             else
             {
-                orangeLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.tomduchene.unity-git-locks/Editor/Textures/orangeLock.png", typeof(Texture));
+                orangeLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.wayexperience.unity-git-locks/Editor/Textures/orangeLock.png", typeof(Texture));
             }
         }
 
@@ -687,11 +687,11 @@ public class GitLocksDisplay : EditorWindow
         {
             if (EditorPrefs.HasKey("gitLocksColorblindMode") && EditorPrefs.GetBool("gitLocksColorblindMode"))
             {
-                redLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.tomduchene.unity-git-locks/Editor/Textures/redLock_cb.png", typeof(Texture));
+                redLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.wayexperience.unity-git-locks/Editor/Textures/redLock_cb.png", typeof(Texture));
             }
             else
             {
-                redLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.tomduchene.unity-git-locks/Editor/Textures/redLock.png", typeof(Texture));
+                redLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.wayexperience.unity-git-locks/Editor/Textures/redLock.png", typeof(Texture));
             }
         }
 
@@ -704,11 +704,11 @@ public class GitLocksDisplay : EditorWindow
         {
             if (EditorPrefs.HasKey("gitLocksColorblindMode") && EditorPrefs.GetBool("gitLocksColorblindMode"))
             {
-                mixedLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.tomduchene.unity-git-locks/Editor/Textures/mixedLock_cb.png", typeof(Texture));
+                mixedLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.wayexperience.unity-git-locks/Editor/Textures/mixedLock_cb.png", typeof(Texture));
             }
             else
             {
-                mixedLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.tomduchene.unity-git-locks/Editor/Textures/mixedLock.png", typeof(Texture));
+                mixedLockIcon = (Texture)AssetDatabase.LoadAssetAtPath("Packages/com.wayexperience.unity-git-locks/Editor/Textures/mixedLock.png", typeof(Texture));
             }
         }
 
@@ -798,6 +798,16 @@ public class GitLocksDisplay : EditorWindow
                 {
                     GitLocks.RefreshLocks();
                 }
+
+                // Sync: push the current branch and release the locks I'm done with.
+                // This is the no-terminal path for artists (mirrors the git-sync alias for devs).
+                EditorGUI.BeginDisabledGroup(GitLocksSync.IsRunning);
+                if (GUILayout.Button(GitLocksSync.IsRunning ? "Syncing..." : "Push & release my locks"))
+                {
+                    GitLocksSync.PushAndReleaseLocks();
+                }
+
+                EditorGUI.EndDisabledGroup();
 
                 DrawUILine(Color.grey, 2, 20);
 

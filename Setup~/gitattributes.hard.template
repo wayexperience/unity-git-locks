@@ -1,0 +1,38 @@
+# Git attributes for a Unity + Git LFS project (HARD lock mode, Perforce-style).
+# Copy this file to your repository root as `.gitattributes`.
+#
+# Hard mode: lockable files are checked out read-only and become writable only once you
+# hold the LFS lock. Requires: git config lfs.setlockablereadonly true
+# (the setup script sets this for you).
+#
+# The `lockable` attribute is added to non-mergeable types. Keep this list narrow:
+# everything marked lockable becomes read-only on checkout, which is friction.
+
+# --- Unity text assets: text + smart merge, and lockable (hard to merge in practice) ---
+*.unity   merge=unityyamlmerge eol=lf lockable
+*.prefab  merge=unityyamlmerge eol=lf lockable
+*.asset   merge=unityyamlmerge eol=lf lockable
+*.mat     merge=unityyamlmerge eol=lf lockable
+*.anim    merge=unityyamlmerge eol=lf lockable
+*.controller merge=unityyamlmerge eol=lf lockable
+*.meta    merge=unityyamlmerge eol=lf -text
+
+# --- Binary assets via Git LFS, lockable ---
+*.fbx   filter=lfs diff=lfs merge=lfs -text lockable
+*.obj   filter=lfs diff=lfs merge=lfs -text lockable
+*.blend filter=lfs diff=lfs merge=lfs -text lockable
+*.psd   filter=lfs diff=lfs merge=lfs -text lockable
+*.png   filter=lfs diff=lfs merge=lfs -text lockable
+*.jpg   filter=lfs diff=lfs merge=lfs -text lockable
+*.tga   filter=lfs diff=lfs merge=lfs -text lockable
+*.tif   filter=lfs diff=lfs merge=lfs -text lockable
+*.tiff  filter=lfs diff=lfs merge=lfs -text lockable
+*.exr   filter=lfs diff=lfs merge=lfs -text lockable
+*.hdr   filter=lfs diff=lfs merge=lfs -text lockable
+*.wav   filter=lfs diff=lfs merge=lfs -text lockable
+*.mp3   filter=lfs diff=lfs merge=lfs -text lockable
+*.ogg   filter=lfs diff=lfs merge=lfs -text lockable
+*.aif   filter=lfs diff=lfs merge=lfs -text lockable
+*.aiff  filter=lfs diff=lfs merge=lfs -text lockable
+*.ttf   filter=lfs diff=lfs merge=lfs -text lockable
+*.otf   filter=lfs diff=lfs merge=lfs -text lockable

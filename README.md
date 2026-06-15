@@ -1,6 +1,28 @@
-# Unity Git Locks
+# Unity Git Locks (WAY fork)
+
+> Fork of [TomDuchene/unity-git-locks](https://github.com/TomDuchene/unity-git-locks) (MIT) with
+> **Perforce-style auto-lock** and a no-terminal **push & release** for artists. See
+> [What this fork adds](#what-this-fork-adds).
 
 Provides an extensive Unity integration for Git LFS locks, which are are essentials when working in teams to prevent conflicts, especially on binary files.
+
+## What this fork adds
+
+- **Auto-lock by file type.** A committed, team-wide policy (Project Settings > Git Locks) maps file
+  extensions to a trigger: `Off` (manual), `OnSave` (lock when the asset is saved), or `OnEdit`
+  (lock on the first pending change). Locking runs in the background and never blocks the editor.
+- **Soft / hard mode**, configurable per project. Soft = advisory (files stay editable, only the
+  push is blocked); hard = lockable files are read-only until locked.
+- **Push & release my locks** button in the Git Locks window: pushes the current branch and releases
+  your locks on files you've finished — no command line. Devs get the same as a `git sync` alias.
+- **Git-side setup** under `Setup~/`: `.gitattributes` templates (soft/hard), an onboarding script,
+  and the `git sync` script. See [`Setup~/README.md`](Setup~/README.md).
+
+The lock policy is stored in `ProjectSettings/GitLocksConfig.json` (shared via git). Per-user settings
+(username, refresh interval) stay in Preferences > Git Locks, unchanged from upstream.
+
+> Assumption: the Unity project is at the git repository root. If your project lives in a
+> subfolder, lock paths need adjusting (upstream strips paths to `Assets/`).
 
 <img src=".docs\img\lockswindow.PNG" alt="Locks window" width="50%"/>
 

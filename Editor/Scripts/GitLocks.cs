@@ -967,7 +967,7 @@ public class GitLocks : ScriptableObject
         }
     }
 
-    private static void DebugLog(string s)
+    public static void DebugLog(string s)
     {
         if (EditorPrefs.GetBool("gitLocksDebugMode", false))
         {
